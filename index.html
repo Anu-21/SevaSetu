@@ -1,0 +1,964 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seva Setu | For those who step up together</title>
+    <meta name="description" content="Seva Setu connects volunteers, NGOs, and donors to make support stronger. Join our motivational youth platform today.">
+    <!-- Google Fonts: Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Navigation -->
+        <nav class="navbar">
+            <div class="container">
+                <a href="#" class="logo" onclick="showPage('landing')">
+                    <span class="logo-icon"><i data-lucide="heart"></i></span>
+                    Seva Setu
+                </a>
+                <div class="nav-links" id="nav-guest">
+                    <button class="btn btn-ghost" onclick="showPage('login')">Login</button>
+                    <button class="btn btn-primary" onclick="showPage('signup')">Sign Up</button>
+                </div>
+                <div class="nav-links" id="nav-user" style="display: none;">
+                    <button class="btn btn-ghost" onclick="showPage(userRole + '-home')">Home</button>
+                    <div class="profile-dropdown">
+                        <button class="profile-btn" onclick="toggleProfileMenu()">
+                            <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Volunteer" id="profile-img-nav" alt="User">
+                            <i data-lucide="chevron-down"></i>
+                        </button>
+                        <div class="dropdown-menu" id="profile-menu">
+                            <!-- Role based menu will be injected via JS -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Volunteer Home Landing -->
+        <section id="volunteer-home-page" class="page">
+            <div class="container">
+                <div class="hero">
+                    <h1 class="hero-title">Welcome, Volunteer! 👋</h1>
+                    <p class="hero-subtitle">What would you like to contribute today?</p>
+                    <div class="hero-actions">
+                        <button class="btn btn-primary btn-lg" onclick="showPage('opportunities-listing')">
+                            <i data-lucide="users"></i> Volunteering Opportunities
+                        </button>
+                        <button class="btn btn-outline btn-lg" onclick="showPage('donation-dashboard')">
+                            <i data-lucide="hand-heart"></i> Donate
+                        </button>
+                    </div>
+                </div>
+                <div class="hero-illustration">
+                    <img src="hero.png" alt="Volunteer working" class="hero-img">
+                </div>
+            </div>
+        </section>
+
+        <!-- NGO Home Landing -->
+        <section id="ngo-home-page" class="page">
+            <div class="container text-center">
+                <div class="hero">
+                    <h1 class="hero-title">NGO Control Center 🏢</h1>
+                    <p class="hero-subtitle">Manage your missions and scale your impact.</p>
+                    <div class="hero-actions flex-center mt-lg">
+                        <button class="btn btn-accent btn-lg" onclick="showPage('ngo-add-opportunity')">
+                            <i data-lucide="plus-circle"></i> Add Opportunity
+                        </button>
+                        <button class="btn btn-outline btn-lg ml-md" onclick="showPage('ngo-manage-dashboard')">
+                            <i data-lucide="settings"></i> Manage Opportunities
+                        </button>
+                    </div>
+                </div>
+                <div class="hero-illustration mt-lg" style="max-width: 600px; margin: 0 auto;">
+                    <img src="hero.png" alt="NGO management" class="hero-img">
+                </div>
+            </div>
+        </section>
+
+        <!-- NGO Add Opportunity Form -->
+        <section id="ngo-add-opportunity-page" class="page">
+            <div class="container-sm">
+                <div class="card">
+                    <button class="back-btn" onclick="showPage('ngo-home')"><i data-lucide="arrow-left"></i></button>
+                    <h2>Post New Opportunity ➕</h2>
+                    <form onsubmit="handlePostOpportunity(event)" class="mt-md">
+                        <div class="form-group">
+                            <label>Title</label>
+                            <input type="text" placeholder="e.g. Weekend Cleanup Drive" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Description</label>
+                            <textarea rows="3" placeholder="What will volunteers do?" required></textarea>
+                        </div>
+                        <div class="grid grid-2">
+                            <div class="form-group">
+                                <label>Location</label>
+                                <input type="text" placeholder="City, State" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Category</label>
+                                <select required>
+                                    <option value="education">Education</option>
+                                    <option value="environment">Environment</option>
+                                    <option value="welfare">Social Welfare</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Cover Image</label>
+                            <input type="file" accept="image/*">
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-block">Publish Opportunity</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- NGO Manage Dashboard -->
+        <section id="ngo-manage-dashboard-page" class="page">
+            <div class="container">
+                <div class="dashboard-header text-center">
+                    <h1>NGO Dashboard 📈</h1>
+                    <p class="text-secondary">Track your progress and community impact</p>
+                </div>
+
+                <div class="grid grid-3 mt-lg">
+                    <div class="card stat-card purple">
+                        <div class="stat-icon"><i data-lucide="megaphone"></i></div>
+                        <div class="stat-content">
+                            <h3>12</h3>
+                            <p>Opportunities Listed</p>
+                        </div>
+                    </div>
+                    <div class="card stat-card orange">
+                        <div class="stat-icon"><i data-lucide="users"></i></div>
+                        <div class="stat-content">
+                            <h3>156</h3>
+                            <p>Volunteers Onboarded</p>
+                        </div>
+                    </div>
+                    <div class="card stat-card blue">
+                        <div class="stat-icon"><i data-lucide="check-circle"></i></div>
+                        <div class="stat-content">
+                            <h3>45</h3>
+                            <p>Missions Completed</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-2 mt-lg">
+                    <!-- Status Sections -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h2>Opportunities Status</h2>
+                        </div>
+                        <div class="status-cards grid grid-2 mt-md">
+                            <div class="status-box active">
+                                <span class="val">8</span>
+                                <span class="lbl">Active</span>
+                            </div>
+                            <div class="status-box completed">
+                                <span class="val">4</span>
+                                <span class="lbl">Completed</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Photo Gallery -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h2>Activity Gallery 📸</h2>
+                        </div>
+                        <div class="gallery-grid mt-md">
+                            <div class="gallery-item"><img src="edu.png" alt="Activity"></div>
+                            <div class="gallery-item"><img src="env.png" alt="Activity"></div>
+                            <div class="gallery-item"><img src="hero.png" alt="Activity"></div>
+                            <div class="gallery-item"><img src="edu.png" alt="Activity"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-lg">
+                    <div class="card">
+                        <div class="card-header flex-between">
+                            <h2>Recent Opportunities</h2>
+                            <button class="btn btn-primary btn-sm" onclick="showPage('ngo-add-opportunity')">Post New</button>
+                        </div>
+                        <div class="grid grid-3 mt-md">
+                            <div class="card opportunity-card">
+                                <div class="card-img-container">
+                                    <img src="edu.png" class="card-img">
+                                </div>
+                                <div class="card-body">
+                                    <h3>Teaching Kids @ SL Foundation</h3>
+                                    <div class="flex-between mt-sm">
+                                        <button class="btn btn-ghost btn-sm text-primary">Edit</button>
+                                        <button class="btn btn-ghost btn-sm text-error" onclick="showSuccessModal('Deleted', 'Opportunity has been removed.')">Delete</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- NGO Profile -->
+        <section id="ngo-profile-page" class="page">
+            <div class="container-sm">
+                <div class="card text-center p-xl">
+                    <div class="profile-pic-uploader">
+                        <div class="profile-avatar-xl">
+                            <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=NGO" id="ngo-pfp-preview" alt="NGO Logo">
+                        </div>
+                        <label for="pfp-upload" class="btn btn-ghost btn-sm mt-sm">
+                            <i data-lucide="camera"></i> Change Picture
+                        </label>
+                        <input type="file" id="pfp-upload" style="display: none;" onchange="previewPFP(event)">
+                    </div>
+
+                    <div class="profile-details mt-lg text-left">
+                        <form onsubmit="handleProfileUpdate(event)">
+                            <div class="form-group">
+                                <label>NGO Name</label>
+                                <input type="text" id="profile-ngo-name" value="Heart To Hand NGO" placeholder="Organization Name">
+                            </div>
+                            <div class="grid grid-2">
+                                <div class="form-group">
+                                    <label>State</label>
+                                    <input type="text" id="profile-ngo-state" value="Maharashtra">
+                                </div>
+                                <div class="form-group">
+                                    <label>City</label>
+                                    <input type="text" id="profile-ngo-city" value="Mumbai">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>Registration ID</label>
+                                <input type="text" value="1234/ABC-2024" disabled class="bg-light">
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-block">Update Profile</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Old Landing Page (Keep as Guest view if needed, but we'll focus on role-based ones) -->
+        <section id="landing-page" class="page">
+            <!-- Hidden by default now -->
+        </section>
+
+        <!-- Login Section (Default) -->
+        <section id="login-page" class="page active">
+            <div class="container-sm">
+                <div class="card auth-card">
+                    <div class="auth-header">
+                        <h2>Welcome to Seva Setu 👋</h2>
+                        <p class="text-secondary">Join the mission to make support stronger.</p>
+                    </div>
+                    
+                    <div class="auth-tabs">
+                        <button type="button" class="tab-btn active" onclick="toggleAuthMethod('email')">Email</button>
+                        <button type="button" class="tab-btn" onclick="toggleAuthMethod('phone')">Phone / OTP</button>
+                    </div>
+
+                    <div class="role-selection">
+                        <p class="text-sm font-bold text-secondary mb-sm">Select your role</p>
+                        <div class="role-cards">
+                            <div class="role-card active" onclick="setUserRole('volunteer')">
+                                <i data-lucide="user"></i>
+                                <span>Volunteer</span>
+                            </div>
+                            <div class="role-card" onclick="setUserRole('building-2')">
+                                <i data-lucide="building-2"></i>
+                                <span>NGO</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <form id="login-form-email" class="mt-md">
+                        <div class="form-group">
+                            <label for="login-email">Email</label>
+                            <input type="email" id="login-email" placeholder="name@example.com" required>
+                        </div>
+                        <div class="form-group">
+                            <div class="flex-between">
+                                <label for="login-password">Password</label>
+                                <a href="#" class="form-link" onclick="showSuccessModal('Reset Link Sent!', 'Check your email to reset your password.')">Forgot?</a>
+                            </div>
+                            <input type="password" id="login-password" placeholder="••••••••" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-block">Sign In</button>
+                    </form>
+
+                    <form id="login-form-phone" style="display: none;" class="mt-md">
+                        <div class="form-group">
+                            <label for="login-phone">Phone Number</label>
+                            <div class="phone-input">
+                                <span class="prefix">+91</span>
+                                <input type="tel" id="login-phone" placeholder="9876543210">
+                            </div>
+                        </div>
+                        <div id="otp-group" style="display: none;">
+                            <div class="form-group">
+                                <label for="login-otp">Enter 6-digit OTP</label>
+                                <input type="text" id="login-otp" placeholder="000000" maxlength="6">
+                            </div>
+                        </div>
+                        <button type="button" id="otp-btn" class="btn btn-primary btn-block" onclick="handleOTPRequest()">Get OTP</button>
+                        <button type="submit" id="verify-btn" class="btn btn-primary btn-block" style="display: none;">Verify & Login</button>
+                    </form>
+                    
+                    <p class="auth-footer text-center mt-md">Don't have an account? <a href="#" onclick="showPage('signup')">Sign up</a></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Signup Section -->
+        <section id="signup-page" class="page">
+            <div class="container-sm">
+                <div class="card auth-card">
+                    <div class="auth-header">
+                        <h2>Join the mission 🚀</h2>
+                        <p class="text-secondary">Create an account to start your journey.</p>
+                    </div>
+
+                    <div class="auth-tabs">
+                        <button type="button" class="tab-btn active" onclick="toggleSignupMethod('email')">Email</button>
+                        <button type="button" class="tab-btn" onclick="toggleSignupMethod('phone')">Phone</button>
+                    </div>
+
+                    <div class="role-selection">
+                        <p class="text-sm font-bold text-secondary mb-sm">I want to join as</p>
+                        <div class="role-cards">
+                            <div class="role-card active" onclick="setUserRole('volunteer')">
+                                <i data-lucide="user"></i>
+                                <span>Volunteer</span>
+                            </div>
+                            <div class="role-card" onclick="setUserRole('building-2')">
+                                <i data-lucide="building-2"></i>
+                                <span>NGO</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <form id="signup-form-email" class="mt-md">
+                        <div class="form-group">
+                            <label for="signup-name">Full Name</label>
+                            <input type="text" id="signup-name" placeholder="John Doe" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="signup-email">Email</label>
+                            <input type="email" id="signup-email" placeholder="name@example.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="signup-password">Password</label>
+                            <input type="password" id="signup-password" placeholder="••••••••" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-block">Create Account</button>
+                    </form>
+
+                    <form id="signup-form-phone" style="display: none;" class="mt-md">
+                        <div class="form-group">
+                            <label>Full Name</label>
+                            <input type="text" placeholder="John Doe" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Phone Number</label>
+                            <div class="phone-input">
+                                <span class="prefix">+91</span>
+                                <input type="tel" placeholder="9876543210" required>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-block">Sign Up with OTP</button>
+                    </form>
+
+                    <p class="auth-footer text-center mt-md">Already have an account? <a href="#" onclick="showPage('login')">Log in</a></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Volunteer Dashboard -->
+        <section id="volunteer-dashboard-page" class="page">
+            <div class="container">
+                <div class="dashboard-header">
+                    <h1>Welcome back 👋</h1>
+                    <p class="text-secondary">You’re making a difference 🌍</p>
+                </div>
+
+                <div class="grid grid-3">
+                    <div class="card stat-card purple">
+                        <div class="stat-icon"><i data-lucide="clock"></i></div>
+                        <div class="stat-content">
+                            <h3>32 hrs</h3>
+                            <p>Total Hours Volunteered</p>
+                        </div>
+                    </div>
+                    <div class="card stat-card orange">
+                        <div class="stat-icon"><i data-lucide="award"></i></div>
+                        <div class="stat-content">
+                            <h3>Next Reward</h3>
+                            <p>Level 3 Contributor</p>
+                        </div>
+                    </div>
+                    <div class="card stat-card blue">
+                        <div class="stat-icon"><i data-lucide="activity"></i></div>
+                        <div class="stat-content">
+                            <h3>Active Days</h3>
+                            <p>12 Day Streak🔥</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-dashboard mt-lg">
+                    <div class="flex-column gap-lg">
+                        <div class="card">
+                            <div class="card-header">
+                                <h2>Log Your Contribution 🎯</h2>
+                            </div>
+                            <form id="log-hours-form">
+                                <div class="form-group">
+                                    <label for="opportunity">Opportunity</label>
+                                    <select id="opportunity" required>
+                                        <option value="">Select an opportunity</option>
+                                        <option value="teaching">Teaching Kids at S.L. Foundation</option>
+                                        <option value="environment">Clean-up Drive (Park Area)</option>
+                                        <option value="food">Food Distribution (Youth Club)</option>
+                                    </select>
+                                </div>
+                                <div class="grid grid-2">
+                                    <div class="form-group">
+                                        <label for="log-date">Date</label>
+                                        <input type="date" id="log-date" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="log-hours">Hours</label>
+                                        <input type="number" id="log-hours" min="0.5" step="0.5" placeholder="e.g. 2.5" required>
+                                    </div>
+                                </div>
+                                <button type="submit" class="btn btn-primary btn-block">+ Log Hours</button>
+                            </form>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-header">
+                                <h2>Recent Logs</h2>
+                            </div>
+                            <ul class="log-list">
+                                <li class="log-item">
+                                    <div class="log-info">
+                                        <h4>Teaching Kids</h4>
+                                        <span>March 28, 2024</span>
+                                    </div>
+                                    <div class="log-badge">4 hrs</div>
+                                </li>
+                                <li class="log-item">
+                                    <div class="log-info">
+                                        <h4>Park Clean-up</h4>
+                                        <span>March 24, 2024</span>
+                                    </div>
+                                    <div class="log-badge">2.5 hrs</div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="card progress-section">
+                        <h2>Certificate Progress 🎯</h2>
+                        <div class="progress-container">
+                            <div class="progress-details">
+                                <span class="text-secondary">8 hrs left to unlock</span>
+                                <span class="progress-percentage">80%</span>
+                            </div>
+                            <div class="progress-bar-bg">
+                                <div class="progress-bar-fill" style="width: 80%;"></div>
+                            </div>
+                        </div>
+                        <div class="milestone-list">
+                            <div class="milestone achieved">
+                                <i data-lucide="check-circle-2"></i>
+                                <div>
+                                    <h4>Beginner Badge</h4>
+                                    <p>Logged first 10 hours</p>
+                                </div>
+                            </div>
+                            <div class="milestone active">
+                                <i data-lucide="circle"></i>
+                                <div>
+                                    <h4>Silver Certificate</h4>
+                                    <p>Reach 40 hours</p>
+                                </div>
+                            </div>
+                            <div class="milestone locked">
+                                <i data-lucide="lock"></i>
+                                <div>
+                                    <h4>Gold Certificate</h4>
+                                    <p>Reach 100 hours</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Volunteer Profile -->
+        <section id="volunteer-profile-page" class="page">
+            <div class="container-sm">
+                <div class="card profile-hero text-center">
+                    <div class="profile-avatar-lg">
+                        <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Volunteer" alt="User">
+                    </div>
+                    <h2>Volunteer Profile</h2>
+                    <p class="text-secondary">Level 3 Contributor 🌟</p>
+                    <div class="profile-stats mt-md">
+                        <div class="stat">
+                            <span class="val">32</span>
+                            <span class="lbl">Hours</span>
+                        </div>
+                        <div class="stat">
+                            <span class="val">12</span>
+                            <span class="lbl">Projects</span>
+                        </div>
+                        <div class="stat">
+                            <span class="val">5</span>
+                            <span class="lbl">Badges</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="card mt-md">
+                    <h3>Personal Settings</h3>
+                    <form class="mt-md" onsubmit="event.preventDefault(); showSuccessModal('Profile Updated!', 'Your changes have been saved.')">
+                        <div class="form-group">
+                            <label>Display Name</label>
+                            <input type="text" value="Volunteer User">
+                        </div>
+                        <div class="form-group">
+                            <label>Location</label>
+                            <input type="text" value="Mumbai, Maharashtra">
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-block">Save Changes</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- Volunteer Opportunities Listing -->
+        <section id="opportunities-listing-page" class="page">
+            <div class="container">
+                <div class="dashboard-header text-center">
+                    <h1>Volunteer Opportunities 🤝</h1>
+                    <p class="text-secondary">Find a cause that speaks to you.</p>
+                </div>
+
+                <div class="grid grid-3 mt-lg">
+                    <div class="card opportunity-card">
+                        <div class="card-img-container">
+                            <img src="edu.png" alt="Education" class="card-img">
+                            <div class="opportunity-badge education">Education</div>
+                        </div>
+                        <div class="card-body">
+                            <h3>Teaching Kids at S.L. Foundation</h3>
+                            <p class="text-secondary">Help children with basic math and English after school hours.</p>
+                            <div class="opportunity-meta">
+                                <span><i data-lucide="map-pin"></i> Mumbai, Maharashtra</span>
+                            </div>
+                            <div class="grid grid-2 mt-md">
+                                <button class="btn btn-primary btn-sm" onclick="showSuccessModal('Interest Registered! 🎯', 'Great choice! Please login or signup to track your contributions.')">Participate</button>
+                                <button class="btn btn-outline btn-sm" onclick="openDonatePopup('Education', 'goods')">Donate</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card opportunity-card">
+                        <div class="card-img-container">
+                            <img src="env.png" alt="Environment" class="card-img">
+                            <div class="opportunity-badge environment">Environment</div>
+                        </div>
+                        <div class="card-body">
+                            <h3>Urban Forestation Project</h3>
+                            <p class="text-secondary">Join us in planting 500 saplings across the city belt this weekend.</p>
+                            <div class="opportunity-meta">
+                                <span><i data-lucide="map-pin"></i> Bangalore, Karnataka</span>
+                            </div>
+                            <div class="grid grid-2 mt-md">
+                                <button class="btn btn-primary btn-sm" onclick="showSuccessModal('Interest Registered! 🎯', 'Great choice! Please login or signup to track your contributions.')">Participate</button>
+                                <button class="btn btn-outline btn-sm" onclick="openDonatePopup('Environment', 'money')">Donate</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card opportunity-card">
+                        <div class="card-img-container">
+                            <img src="hero.png" alt="Social Welfare" class="card-img">
+                            <div class="opportunity-badge welfare">Social Welfare</div>
+                        </div>
+                        <div class="card-body">
+                            <h3>Community Kitchen Support</h3>
+                            <p class="text-secondary">Help prepare and pack meals for local shelters during evening shifts.</p>
+                            <div class="opportunity-meta">
+                                <span><i data-lucide="map-pin"></i> Delhi, NCR</span>
+                            </div>
+                            <div class="grid grid-2 mt-md">
+                                <button class="btn btn-primary btn-sm" onclick="showSuccessModal('Interest Registered! 🎯', 'Great choice! Please login or signup to track your contributions.')">Participate</button>
+                                <button class="btn btn-outline btn-sm" onclick="openDonatePopup('Social Welfare', 'goods')">Donate</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="auth-nudge mt-lg text-center">
+                    <p>Want to track your hours and earn rewards? <a href="#" onclick="showPage('signup')">Create a Volunteer Profile</a></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- NGO Registration -->
+        <section id="ngo-registration-page" class="page">
+            <div class="container-sm">
+                <div class="card dashboard-card">
+                    <button class="back-btn" onclick="showPage('landing')"><i data-lucide="arrow-left"></i></button>
+                    <div class="dashboard-header text-center">
+                        <h1>Register Your NGO 🏢</h1>
+                        <p class="text-secondary">Let's grow your impact together.</p>
+                    </div>
+                    <form id="ngo-form">
+                        <div class="form-group">
+                            <label for="ngo-name">NGO Name</label>
+                            <input type="text" id="ngo-name" placeholder="Heart To Hand NGO" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="ngo-reg">Registration Number (Society/Trust/Section 8)</label>
+                            <input type="text" id="ngo-reg" placeholder="e.g. 1234/ABC-2024" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="ngo-type">Type of NGO</label>
+                            <select id="ngo-type" onchange="toggleNGOTypeSpecify()" required>
+                                <option value="">Select category</option>
+                                <option value="education">Education</option>
+                                <option value="health">Healthcare</option>
+                                <option value="environment">Environment</option>
+                                <option value="welfare">Social Welfare</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group" id="ngo-type-specify-group" style="display: none;">
+                            <label for="ngo-type-specify">Please specify</label>
+                            <input type="text" id="ngo-type-specify" placeholder="Category name">
+                        </div>
+                        <div class="form-group">
+                            <label for="ngo-desc">Description</label>
+                            <textarea id="ngo-desc" rows="3" placeholder="Tell us about your mission..." oninput="updateWordCount()" required></textarea>
+                            <div class="word-limit-indicator"><span id="word-count">0</span> / 100 words</div>
+                        </div>
+                        <div class="grid grid-2">
+                            <div class="form-group">
+                                <label for="ngo-state">State</label>
+                                <select id="ngo-state" onchange="updateCities()" required>
+                                    <option value="">Select State</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="ngo-city">City</label>
+                                <select id="ngo-city" required>
+                                    <option value="">Select City</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="ngo-contact">Contact Details</label>
+                            <input type="tel" id="ngo-contact" placeholder="Phone or Email" required>
+                        </div>
+                        <button type="submit" class="btn btn-accent btn-block">Register NGO</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- Donation Dashboard -->
+        <section id="donation-dashboard-page" class="page">
+            <div class="container">
+                <div class="dashboard-header text-center">
+                    <h1>Support a Cause 💝</h1>
+                    <p class="text-secondary">Small acts make a huge difference.</p>
+                </div>
+
+                <div class="grid grid-dashboard">
+                    <div class="card">
+                        <div class="card-header">
+                            <h2>Make a Donation</h2>
+                        </div>
+                        <form id="donation-form" onsubmit="handleDonationSubmit(event)">
+                            <div class="form-group">
+                                <label>What would you like to donate?</label>
+                                <div class="donation-type-tabs">
+                                    <button type="button" class="tab-btn active" onclick="toggleDonationType('money')"><i data-lucide="banknote"></i> Money</button>
+                                    <button type="button" class="tab-btn" onclick="toggleDonationType('books')"><i data-lucide="book"></i> Books</button>
+                                    <button type="button" class="tab-btn" onclick="toggleDonationType('clothes')"><i data-lucide="shirt"></i> Clothes</button>
+                                    <button type="button" class="tab-btn" onclick="toggleDonationType('groceries')"><i data-lucide="shopping-basket"></i> Groceries</button>
+                                    <button type="button" class="tab-btn" onclick="toggleDonationType('others')"><i data-lucide="plus-circle"></i> Others</button>
+                                </div>
+                            </div>
+
+                            <div id="money-fields">
+                                <div class="form-group">
+                                    <label>Amount (₹)</label>
+                                    <div class="amount-input">
+                                        <span class="currency">₹</span>
+                                        <input type="number" id="donate-amount" min="1" placeholder="0.00">
+                                    </div>
+                                    <div class="quick-amounts">
+                                        <button type="button" class="btn-sm" onclick="setAmount(2000)">₹2,000</button>
+                                        <button type="button" class="btn-sm" onclick="setAmount(5000)">₹5,000</button>
+                                        <button type="button" class="btn-sm" onclick="setAmount(10000)">₹10,000</button>
+                                    </div>
+                                </div>
+                                <div class="grid grid-2">
+                                    <div class="form-group">
+                                        <label>Full Name</label>
+                                        <input type="text" id="donor-name" placeholder="Rahul Sharma">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Phone Number</label>
+                                        <input type="tel" id="donor-phone" placeholder="+91 ...">
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label>Email ID (for receipt)</label>
+                                    <input type="email" id="donor-email" placeholder="rahul@example.com">
+                                </div>
+                                <div class="form-group checkbox-group">
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" id="on-behalf" onchange="toggleBehalfFields()">
+                                        <span>Donating on behalf of someone else</span>
+                                    </label>
+                                </div>
+                                <div id="behalf-fields" style="display: none;" class="behalf-box">
+                                    <h4>Honoree Details 🌟</h4>
+                                    <div class="grid grid-2 mt-sm">
+                                        <div class="form-group">
+                                            <label>Name</label>
+                                            <input type="text" placeholder="Recipient's Name">
+                                        </div>
+                                        <div class="form-group">
+                                            <label>Phone</label>
+                            <input type="tel" placeholder="+91 ...">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div id="item-fields" style="display: none;">
+                                <div class="form-group">
+                                    <label>Item / Quantity</label>
+                                    <input type="text" id="item-desc" placeholder="e.g. 10 notebooks, 5 winter coats">
+                                </div>
+                                <div class="form-group">
+                                    <label>Email Address</label>
+                                    <input type="email" placeholder="your@email.com">
+                                </div>
+                                <div class="form-group">
+                                    <label>Pickup Address</label>
+                                    <textarea id="pickup-address" rows="2" placeholder="Where should we collect from?"></textarea>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="donate-ngo">Select NGO</label>
+                                <select id="donate-ngo" required>
+                                    <option value="">Choose an NGO</option>
+                                    <option value="seva">Seva Foundation</option>
+                                    <option value="hope">Hope Healthcare</option>
+                                    <option value="green">Green Earth NGO</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group" id="payment-method-group">
+                                <label>Payment Method</label>
+                                <div class="radio-group">
+                                    <label class="radio-label">
+                                        <input type="radio" name="payment" value="card" checked>
+                                        <span>Credit/Debit Card</span>
+                                    </label>
+                                    <label class="radio-label">
+                                        <input type="radio" name="payment" value="upi">
+                                        <span>Digital Wallet</span>
+                                    </label>
+                                </div>
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-block">Donate Now</button>
+                        </form>
+                    </div>
+
+                    <div class="flex-column gap-lg">
+                        <div class="card">
+                            <div class="card-header">
+                                <h2>Real Impact Cases 🌍</h2>
+                                <p class="text-secondary">Needs requiring immediate attention</p>
+                            </div>
+                            <div class="impact-cases-list">
+                                <div class="impact-case-item">
+                                    <div class="case-icon"><i data-lucide="book-open"></i></div>
+                                    <div class="case-details">
+                                        <h4>Help a school with books</h4>
+                                        <p>Primary school in Slum Area needs 200 notebooks for the new term.</p>
+                                        <button class="btn btn-ghost btn-sm" onclick="toggleDonationType('books')">Donate Now</button>
+                                    </div>
+                                </div>
+                                <div class="impact-case-item">
+                                    <div class="case-icon"><i data-lucide="utensils"></i></div>
+                                    <div class="case-details">
+                                        <h4>Support a family with groceries</h4>
+                                        <p>Help 5 families struggling with food security this month.</p>
+                                        <button class="btn btn-ghost btn-sm" onclick="toggleDonationType('groceries')">Donate Now</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                            <div class="card-header">
+                                <h2>Your Impact</h2>
+                            </div>
+                            <div class="impact-stats">
+                                <div class="impact-item">
+                                    <span class="impact-val">$450</span>
+                                    <span class="impact-label">Total Donated</span>
+                                </div>
+                                <div class="impact-item">
+                                    <span class="impact-val">12</span>
+                                    <span class="impact-label">Lives Touched</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-header">
+                                <h2>Donation History</h2>
+                            </div>
+                            <ul class="log-list">
+                                <li class="log-item">
+                                    <div class="log-info">
+                                        <h4>Seva Foundation</h4>
+                                        <span>March 15, 2024</span>
+                                    </div>
+                                    <div class="log-badge accent">$50</div>
+                                </li>
+                                <li class="log-item">
+                                    <div class="log-info">
+                                        <h4>Hope Healthcare</h4>
+                                        <span>Feb 20, 2024</span>
+                                    </div>
+                                    <div class="log-badge accent">$100</div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Donation Modal: Goods -->
+        <div id="donate-goods-modal" class="modal">
+            <div class="modal-content">
+                <button class="close-btn" onclick="closeAllModals()">&times;</button>
+                <h2>Donate Goods 📦</h2>
+                <p class="text-secondary mt-sm">Supporting <span id="goods-ngo-name" class="text-primary font-bold">NGO</span></p>
+                <form onsubmit="handleModalSubmit(event, 'Goods')">
+                    <div class="grid grid-2 mt-md">
+                        <div class="form-group">
+                            <label>Name</label>
+                            <input type="text" placeholder="Your Name" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Phone Number</label>
+                            <input type="tel" placeholder="+91 ..." required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Pickup Address</label>
+                        <textarea rows="2" placeholder="Full address for collection" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Item Description / Quantity</label>
+                        <input type="text" placeholder="e.g. 5 bags of clothes" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">Schedule Pickup</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Donation Modal: Money -->
+        <div id="donate-money-modal" class="modal">
+            <div class="modal-content">
+                <button class="close-btn" onclick="closeAllModals()">&times;</button>
+                <h2>Donate Money 💳</h2>
+                <p class="text-secondary mt-sm">Supporting <span id="money-ngo-name" class="text-primary font-bold">NGO</span></p>
+                <form onsubmit="handleModalSubmit(event, 'Money')">
+                    <div class="grid grid-2 mt-md">
+                        <div class="form-group">
+                            <label>Name</label>
+                            <input type="text" placeholder="Your Name" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Phone Number</label>
+                            <input type="tel" placeholder="+91 ..." required>
+                        </div>
+                    </div>
+                    <div class="grid grid-2">
+                        <div class="form-group">
+                            <label>Amount (₹)</label>
+                            <input type="number" placeholder="500" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Payment Method</label>
+                            <select required>
+                                <option value="upi">UPI</option>
+                                <option value="card">Credit/Debit Card</option>
+                                <option value="netbanking">Net Banking</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">Pay Securely</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Login Required Modal -->
+        <div id="login-required-modal" class="modal">
+            <div class="modal-content text-center">
+                <div class="success-icon" style="color: var(--accent);">
+                    <i data-lucide="shield-alert"></i>
+                </div>
+                <h2>Login Required 🔒</h2>
+                <p class="text-secondary">Please sign in to your account to continue with your donation and track your impact.</p>
+                <div class="grid grid-2 mt-md">
+                    <button class="btn btn-primary" onclick="redirectToLogin()">Login Now</button>
+                    <button class="btn btn-ghost" onclick="closeAllModals()">Later</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Success Message Modal -->
+        <div id="success-modal" class="modal">
+            <div class="modal-content text-center">
+                <div class="success-icon">
+                    <i data-lucide="check-circle-2"></i>
+                </div>
+                <h2 id="success-title">Success!</h2>
+                <p id="success-message">Your action has been recorded.</p>
+                <button class="btn btn-primary mt-md" onclick="closeModal()">Great!</button>
+            </div>
+        </div>
+
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
